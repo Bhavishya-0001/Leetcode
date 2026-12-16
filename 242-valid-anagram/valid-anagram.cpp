@@ -4,16 +4,16 @@ public:
         if(s.length()!=t.length()){
             return false;
         }
-        unordered_map<char,int> mp;
+        int arr[26]={0};
         for(int i=0;i<s.size();i++){
-            mp[s[i]]++;
+            arr[s[i]-'a']++;
+            arr[t[i]-'a']--;
         }
-        for(int i=0;i<t.size();i++){
-            mp[t[i]]--;
-                if(mp[t[i]]<0){
-                    return false;
-                }
+        for(int i=0;i<26;i++){
+            if(arr[i]!=0){
+                return false;
             }
-                    return true;
         }
+        return true;
+    }
 };
