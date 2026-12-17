@@ -4,13 +4,13 @@ public:
     if(s.length()!=t.length()){
         return false;
     }
-    unordered_map<char,int>mp;
+    int freq[26]={0};
     for(int i=0;i<s.size();i++){
-        mp[s[i]]++;
+        freq[s[i]-'a']++;
+        freq[t[i]-'a']--;
     }
-    for(int i=0;i<t.size();i++){
-        mp[t[i]]--;
-        if(mp[t[i]]<0){
+    for(int i=0;i<26;i++){
+        if(freq[i]<0){
             return false;
         }
     }
